@@ -1,30 +1,56 @@
-# API CRUD com NestJS — Tasks e Projects
+# Sistema de Gerenciamento de Tarefas e Projetos
 
-Projeto incremental baseado no material de aula **Desenvolvimento Backend**: NestJS, arquitetura modular, Controller, Service, Module, DTO, rotas REST e persistência em JSON.
+Projeto incremental desenvolvido para a disciplina de
+Desenvolvimento Backend e Frontend.
 
-## Requisitos
+O sistema permite cadastrar, consultar, editar, atualizar
+e excluir tarefas e projetos, utilizando uma API REST
+desenvolvida com NestJS e uma interface web.
 
-- Node.js e npm instalados.
-- Terminal aberto na pasta do projeto.
+## Tecnologias utilizadas
 
-## Instalação e execução
+### BackEnd
 
-```bash
-npm install
-npm run start:dev
-```
+- Node.js
+- NestJS
+- TypeScript
+- API REST
+- Persistência em arquivos JSON
 
-Servidor: `http://localhost:3000/api`
+### FrontEnd
 
-## Estrutura principal
+- HTML5
+- CSS3
+- JavaScript
+- Fetch API
+
+## Funcionalidades
+
+- Cadastro de tarefas e projetos.
+- Listagem dos registros cadastrados.
+- Edição de tarefas e projetos.
+- Alteração de status.
+- Exclusão de registros.
+- Persistência dos dados após reiniciar o servidor.
+- Interface web responsiva.
+- Integração entre FrontEnd e BackEnd.
+
+## Estrutura do projeto
 
 ```text
 data/
   tasks.json
   projects.json
+
+frontend/
+  index.html
+  style.css
+  script.js
+
 src/
   app.module.ts
   main.ts
+
   tasks/
     dto/
       create-task.dto.ts
@@ -32,6 +58,7 @@ src/
     tasks.controller.ts
     tasks.service.ts
     tasks.module.ts
+
   projects/
     dto/
       create-project.dto.ts
@@ -41,26 +68,69 @@ src/
     projects.module.ts
 ```
 
-- **Controller:** recebe as requisições HTTP e chama o Service.
-- **Service:** executa as operações e lê/grava os arquivos JSON.
-- **Module:** registra Controller e Service.
-- **DTO:** descreve os dados recebidos nas operações de criação e atualização.
-- **data/*.json:** mantém os dados mesmo depois que o servidor é encerrado.
+## Arquitetura
+
+- Controller: recebe as requisições HTTP.
+- Service: executa as operações e gerencia os dados.
+- Module: organiza os componentes da aplicação.
+- DTO: define os dados recebidos pela API.
+- JSON: armazena os registros de forma persistente.
+- HTML: estrutura a interface.
+- CSS: define a aparência da interface.
+- JavaScript: realiza a comunicação com a API REST.
+
+## Requisitos
+
+- Node.js instalado.
+- npm instalado.
+- Navegador web.
+
+## Instalação
+
+Abra o terminal na pasta raiz do projeto e execute:
+
+```bash
+npm install
+```
+
+## Executar o BackEnd
+
+```bash
+npm run start:dev
+```
+
+O servidor estará disponível em:
+
+http://localhost:3000/api
+
+## Executar o FrontEnd
+
+Com o servidor NestJS em execução, abra o arquivo:
+
+frontend/index.html
+
+No Windows, também é possível executar pelo PowerShell:
+
+```powershell
+Start-Process ".\frontend\index.html"
+```
+
+A interface permite gerenciar tarefas e projetos sem
+a necessidade de utilizar ferramentas externas para
+enviar requisições HTTP.
 
 ## Rotas de Tasks
 
-Todas usam o prefixo `/api`.
-
 | Método | Rota | Função |
 |---|---|---|
-| GET | `/tasks` | Lista tarefas |
-| GET | `/tasks/1` | Busca uma tarefa |
-| POST | `/tasks` | Cria tarefa |
-| PUT | `/tasks/1` | Substitui os campos principais |
-| PATCH | `/tasks/1` | Atualiza parcialmente |
-| DELETE | `/tasks/1` | Remove tarefa |
+| GET | /api/tasks | Listar tarefas |
+| GET | /api/tasks/:id | Buscar tarefa |
+| POST | /api/tasks | Criar tarefa |
+| PUT | /api/tasks/:id | Editar tarefa |
+| PATCH | /api/tasks/:id | Atualizar parcialmente |
+| DELETE | /api/tasks/:id | Excluir tarefa |
 
-### Exemplo POST /api/tasks
+### Exemplo POST
 
 ```json
 {
@@ -70,22 +140,21 @@ Todas usam o prefixo `/api`.
 }
 ```
 
-### Exemplo PUT /api/tasks/1
+### Exemplo PUT
 
 ```json
 {
-  "descricao": "Estudar NestJS e testar a API",
+  "descricao": "Estudar NestJS e JavaScript",
   "inicio": 1,
-  "fim": 4
+  "fim": 5
 }
 ```
 
-### Exemplo PATCH /api/tasks/1
+### Exemplo PATCH
 
 ```json
 {
-  "status": "concluida",
-  "resultado": [10, 20, 30]
+  "status": "concluida"
 }
 ```
 
@@ -93,24 +162,24 @@ Todas usam o prefixo `/api`.
 
 | Método | Rota | Função |
 |---|---|---|
-| GET | `/projects` | Lista projetos |
-| GET | `/projects/1` | Busca um projeto |
-| POST | `/projects` | Cria projeto |
-| PUT | `/projects/1` | Substitui os campos |
-| PATCH | `/projects/1` | Atualiza parcialmente |
-| DELETE | `/projects/1` | Remove projeto |
+| GET | /api/projects | Listar projetos |
+| GET | /api/projects/:id | Buscar projeto |
+| POST | /api/projects | Criar projeto |
+| PUT | /api/projects/:id | Editar projeto |
+| PATCH | /api/projects/:id | Atualizar parcialmente |
+| DELETE | /api/projects/:id | Excluir projeto |
 
-### Exemplo POST /api/projects
+### Exemplo POST
 
 ```json
 {
   "nome": "CompFlow",
-  "descricao": "Aplicação acadêmica",
-  "status": "em andamento"
+  "descricao": "Sistema de gerenciamento acadêmico",
+  "status": "em desenvolvimento"
 }
 ```
 
-### Exemplo PATCH /api/projects/1
+### Exemplo PATCH
 
 ```json
 {
@@ -118,34 +187,48 @@ Todas usam o prefixo `/api`.
 }
 ```
 
-## Como testar
+## Integração entre FrontEnd e BackEnd
 
-Pode usar Insomnia, ReqBin ou extensão REST Client do VS Code, conforme a aula.
+O FrontEnd utiliza JavaScript e Fetch API para realizar
+requisições HTTP ao servidor NestJS.
 
-1. Inicie o servidor com `npm run start:dev`.
-2. Faça um POST para criar uma tarefa e outro para criar um projeto.
-3. Teste GET para listar e buscar pelo ID.
-4. Teste PUT enviando todos os campos principais.
-5. Teste PATCH enviando apenas um campo.
-6. Teste DELETE e depois faça GET para confirmar a remoção.
-7. Para verificar persistência, crie um registro, pare o servidor (`Ctrl + C`), inicie novamente e consulte o GET. O registro deverá continuar presente.
-8. Confira também os arquivos `data/tasks.json` e `data/projects.json`.
+O CORS foi habilitado no arquivo src/main.ts para
+permitir a comunicação entre a interface web e a API.
 
-## Observação sobre persistência
+## Testes realizados
 
-Os arquivos JSON são gravados na pasta `data`, fora de `src`, como mostrado no material. Execute os comandos a partir da raiz do projeto para que o caminho `data/...` seja encontrado.
+| Operação | Tasks | Projects |
+|---|---|---|
+| GET | Sucesso | Sucesso |
+| POST | Sucesso | Sucesso |
+| PUT | Sucesso | Sucesso |
+| PATCH | Sucesso | Sucesso |
+| DELETE | Sucesso | Sucesso |
+| Persistência | Sucesso | Sucesso |
 
-## Publicação no GitHub
+As operações foram testadas pelo BackEnd e pela
+interface web.
 
-Crie um repositório vazio no GitHub e, na pasta do projeto, execute:
+## Persistência dos dados
 
-```bash
-git init
-git add .
-git commit -m "Implementa CRUD de tasks e projects com NestJS"
-git branch -M main
-git remote add origin https://github.com/SEU-USUARIO/SEU-REPOSITORIO.git
-git push -u origin main
-```
+Os registros são armazenados nos arquivos:
 
-Substitua a URL pela do seu repositório. Depois, entregue o link do repositório ao professor.
+- data/tasks.json
+- data/projects.json
+
+Para verificar a persistência:
+
+1. Cadastre uma tarefa e um projeto.
+2. Encerre o servidor com Ctrl + C.
+3. Execute novamente npm run start:dev.
+4. Atualize a página do navegador.
+5. Verifique se os registros permanecem cadastrados.
+
+## Conclusão
+
+O projeto implementa um sistema CRUD completo para
+tarefas e projetos, utilizando NestJS no BackEnd e
+HTML, CSS e JavaScript no FrontEnd.
+
+As operações CRUD e a persistência dos dados foram
+testadas com sucesso.

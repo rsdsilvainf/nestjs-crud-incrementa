@@ -1,0 +1,83 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerenciador de Tarefas e Projetos</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Gerenciador de Tarefas e Projetos</h1>
+        <p>Sistema de gerenciamento com NestJS</p>
+    </header>
+
+    <main class="container">
+
+        <!-- Módulo de tarefas -->
+        <section>
+            <h2>Gerenciamento de Tarefas</h2>
+
+            <form id="task-form">
+                <label for="task-descricao">Descrição:</label>
+                <input type="text" id="task-descricao" required>
+
+                <label for="task-inicio">Início:</label>
+                <input type="number" id="task-inicio" value="1" required>
+
+                <label for="task-fim">Fim:</label>
+                <input type="number" id="task-fim" value="10" required>
+
+                <button type="submit">Cadastrar tarefa</button>
+            </form>
+
+            <h3>Tarefas cadastradas</h3>
+
+            <button type="button" id="atualizar-tarefas">
+                Atualizar lista
+            </button>
+
+            <div id="task-list"></div>
+        </section>
+
+        <!-- Módulo de projetos -->
+        <section>
+            <h2>Gerenciamento de Projetos</h2>
+
+            <form id="project-form">
+                <label for="project-nome">Nome:</label>
+                <input type="text" id="project-nome" required>
+
+                <label for="project-descricao">Descrição:</label>
+                <input type="text" id="project-descricao" required>
+
+                <label for="project-status">Status:</label>
+                <select id="project-status">
+                    <option value="pendente">Pendente</option>
+                    <option value="em desenvolvimento">
+                        Em desenvolvimento
+                    </option>
+                    <option value="concluido">Concluído</option>
+                </select>
+
+                <button type="submit">Cadastrar projeto</button>
+            </form>
+
+            <h3>Projetos cadastrados</h3>
+
+            <button type="button" id="atualizar-projetos">
+                Atualizar lista
+            </button>
+
+            <div id="project-list"></div>
+        </section>
+
+        <p id="mensagem" role="status"></p>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
